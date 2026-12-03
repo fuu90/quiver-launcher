@@ -3749,7 +3749,7 @@ body:has(.topbar .account.icon-only) .account-menu-name { display: flex; align-i
 /* Hover: the icons at a card's top fall into place, and its Play or Install slides up into place. Not with a d-pad's focus, nor less motion. */
 @keyframes tile-fall { from { opacity: 0; transform: translateY(-10px); } }
 @keyframes tile-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-:where(:root:not([data-navigating])) .library-grid .library-tile:hover:not([data-focus]) .tile-overlay > :not(.tile-main) { animation: tile-fall 0.22s ease-out both; }
+:where(:root:not([data-navigating])) .library-grid .library-tile:hover:not([data-focus]) .tile-overlay > :is(.tile-icons, .tile-icon, .tile-facts) { animation: tile-fall 0.22s ease-out both; }
 :where(:root:not([data-navigating])) .library-grid .library-tile:hover:not([data-focus], [data-busy]) .tile-overlay > .tile-main { animation: tile-rise 0.38s ease-out 0.08s both; }
 @media (prefers-reduced-motion: reduce) { .library-grid .library-tile .tile-overlay > * { animation: none !important; } }
 /* And the shade that darkens its picture fades in. */
@@ -3889,11 +3889,11 @@ body:has(.topbar .account.icon-only) .account-menu-name { display: flex; align-i
 .banner-slides .featured-dot::before { transition: height 0.2s, background 0.2s, transform 0.2s; }
 /* With a mouse, a library card itself does nothing when clicked: only its buttons do. (Keys, a controller, touch and TV mode still open it.) */
 @media (hover: hover) and (pointer: fine) {
-  .shell:not(.tv-mode) .library-grid .library-tile > .card-open { pointer-events: none; cursor: default; }
+  .shell:not(.tv-mode, [data-phone]) .library-grid .library-tile > .card-open { pointer-events: none; cursor: default; }
 }
 @media (hover: hover) and (pointer: fine) {
-  .shell:not(.tv-mode) .library-grid .library-tile > .card-open, .shell:not(.tv-mode) .library-grid .library-tile > .card-open * { pointer-events: none !important; cursor: default !important; }
-  .shell:not(.tv-mode) .library-grid .library-tile { cursor: default; }
+  .shell:not(.tv-mode, [data-phone]) .library-grid .library-tile > .card-open, .shell:not(.tv-mode, [data-phone]) .library-grid .library-tile > .card-open * { pointer-events: none !important; cursor: default !important; }
+  .shell:not(.tv-mode, [data-phone]) .library-grid .library-tile { cursor: default; }
 }
 /* The library's Sort: no outline round it once its list closes (keys still see it by its lit background). */
 .library-sort select, .library-sort select:focus, .library-sort select:focus-visible { outline: none; border-color: transparent; box-shadow: none; }

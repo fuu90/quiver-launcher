@@ -115,7 +115,7 @@ for (const [device, theme] of [
       await tap(/^View/);
       await check("02-library-view");
       await page.keyboard.press("Escape");
-      await page.locator(".library-tools").getByRole("button", { name: "Filters" }).click();
+      await page.locator(".library-search").getByRole("button", { name: "Filters" }).click();
       await check("03-library-filters");
     });
 

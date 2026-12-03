@@ -404,7 +404,7 @@ export function App() {
   };
   return (
     <DiscussionNavProvider value={discussionNav}>
-    <div className={tv ? "shell tv-mode" : "shell"}>
+    <div className={tv ? "shell tv-mode" : "shell"} data-phone={config.os === "android" || config.os === "ios" || undefined}>
       {resizeEdges(config.os, buttons, maximized) && <ResizeEdges />}
       <header
         ref={topBar}

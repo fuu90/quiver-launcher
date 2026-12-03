@@ -44,6 +44,12 @@ export async function openApp({ state = {}, width = 1280, height = 800, config =
   const NOISE = /^ResizeObserver loop (completed with undelivered notifications|limit exceeded)/;
   page.on("pageerror", (e) => NOISE.test(e.message) || errors.push(e.message));
   await page.addInitScript(standInForRust, { api: api.api, state, config: { convex: api.convex, accountApi: api.account, githubApi: api.github, gitlabApi: api.gitlab, ...config } });
+  // A library card no longer opens at a mouse's click (only its buttons do; keys, a controller and touch still open
+  // it). The tests that open an app from its card stand for those, so here the card takes the click as before.
+  await page.addInitScript(() => {
+    const css = ".shell.shell.shell .library-grid .library-tile > .card-open, .shell.shell.shell .library-grid .library-tile > .card-open * { pointer-events: auto !important; }";
+    document.addEventListener("DOMContentLoaded", () => document.head.append(Object.assign(document.createElement("style"), { textContent: css })));
+  });
   await page.goto(shared.url);
   await page.locator(ready).first().waitFor();
   /** WebdriverIO's execute, for reach.js: a function and its arguments, run in the page. */
